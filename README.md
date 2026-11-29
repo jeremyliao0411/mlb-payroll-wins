@@ -1,57 +1,69 @@
 # Does Money Buy Wins in MLB?
 
-A regression study of 720 MLB team-seasons (2000–2024, 2020 excluded) asking whether higher payroll leads to more wins, and how much one extra win costs.
+I wanted to know whether a bigger payroll actually buys more wins, and what one extra win costs. Our class model said yes and looked strong, but its biggest effect came from a vote cast after the season ends. So I rebuilt it using only what a front office knows before Opening Day, across 720 team-seasons (2000–2024, 2020 excluded).
 
-**Short answer:** yes, but the class model overstated what it could tell us. Its two strongest predictors were partly *caused by* winning. After fixing that and adjusting payroll for inflation, every +10% of payroll above the league average buys about **0.72 wins (95% CI 0.48–0.96)**, roughly **$21M per win in 2024 dollars**. Roster stability and player age matter about as much as money.
+## The answer
+
+Money buys wins, but each one is expensive. Every +10% of payroll above the league average buys about 0.72 wins: roughly $21.3M per extra win in 2024 dollars, or about 14% of an average team's payroll. A stable roster is worth about as much as a big jump in spending.
 
 ![What drives MLB wins](images/drivers.png)
 
-## The story in four steps
+## What I found
 
-**1. The class model looked strong (R² = 0.48).**
-Wins were regressed on payroll, home attendance, roster churn (distinct players used), average age, and a manager-quality score. Payroll was significant, at about $21M per extra win in nominal dollars.
+### ① The class model gave credit to the wrong things
+The class model explained about half of the swing in wins, which looked great. Then I asked of each variable: does it cause winning, or does winning cause it? Two of the five failed.
+- Regressed wins on payroll, home attendance, roster churn (distinct players used in a season), average age and a manager score
+- Found the biggest effect came from the manager score: +4.9 wins for a one-standard-deviation rise, about twice payroll's +2.4. The score is built from Manager of the Year votes, which are cast after the season and mostly go to teams that won
+- Flagged home attendance for the same reason: fans show up when a team is winning
 
-**2. But its two strongest variables are partly outcomes, not causes.**
-- *Manager quality* came from Manager of the Year votes, which are cast after the season and mostly reward teams that won.
-- *Home attendance* rises when a team is winning.
+### ② A dollar in 2000 isn't a dollar in 2024
+League-average payroll nearly tripled over these 24 seasons, so $100M meant something different each year. I re-expressed every payroll as a multiple of that season's league average.
+- League-average payroll rose from $55.7M (2000) to $153.7M (2024): $100M was 1.8× the average in 2000, but 0.65× in 2024
+- Payroll alone became a better predictor after the fix: it explained 15% of the swing in wins, up from 9%
+- Back in the class model, though, payroll's effect fell to about zero (−0.01 wins). On paper, money stopped mattering
+- Traced it to attendance: the two move together (correlation 0.75), because big-market teams both spend more and draw bigger crowds. Attendance was taking credit for what money bought
 
-Both flow partly from wins to the variable rather than the other way around (reverse causality).
-
-**3. Payroll was also measured in nominal dollars.**
-League-average payroll rose from $55.7M (2000) to $153.7M (2024). Re-expressing payroll relative to each season's league average makes it a *stronger* predictor on its own (R² 0.093 → 0.150). In the full model, though, its effect is absorbed by attendance, which is 0.75 correlated with relative payroll, since big-market teams both spend and draw crowds.
-
-**4. A defensible model keeps only variables not driven by the result.**
-
-| Model | n | R² | Payroll p-value | $ per extra win |
-|---|---|---|---|---|
-| Payroll only, nominal | 721 | 0.093 | <0.001 | $14.0M (nominal) |
-| Class model, 5 variables, nominal | 721 | 0.481 | <0.001 | $21.3M (nominal) |
-| Class model, inflation-adjusted | 720 | 0.475 | 0.984 | n/a (not significant) |
-| **Final: payroll + roster churn + age** | **720** | **0.271** | **<0.001** | **$21.3M (2024 $)** |
-
-Effect of a one-standard-deviation increase in the final model: roster churn −3.1 wins, payroll +2.9, average age +2.9.
+### ③ Only what's known before the season
+I wanted a number a front office could act on, so I kept only variables the season's result can't drive.
+- Dropped the manager score and attendance; kept payroll (vs league average), roster churn and average age
+- The model now explains about a quarter of the swing in wins (27%), down from about half. Lower, but it no longer uses the answer to predict the answer
+- Estimated +0.72 wins per +10% of league-average payroll, about $21.3M per win in 2024 dollars
+- Found roster stability and age matter as much as money: roster churn −3.1 wins, average age +2.9, payroll +2.9 (each for a one-standard-deviation rise)
 
 ## Data fixes
-- The dataset covers 2000–2024, not 2000–2025 as first reported.
-- The 2022 Washington Nationals appeared twice. The 71-win row was removed (the team's actual record was 55–107), leaving 720 team-seasons.
+
+I checked the data row by row before building anything on it.
+- Found the 2022 Washington Nationals listed twice, once with 71 wins and once with 55. Their real record was 55–107, so I removed the 71-win row, leaving 720 team-seasons
+- Corrected the date range: the data runs 2000–2024, not 2000–2025 as first reported
+- Left out 2020, a 60-game season
+
+Every model, number and check: [METHOD.md](METHOD.md)
 
 ## Limitations
-- This is observational data, so the results show association, not a clean causal effect.
-- Reverse causality can also run through payroll: winning raises revenue, which funds payroll.
-- Roster churn partly reflects injuries and mid-season sell-offs, which losing can cause.
-- The final model explains 27% of the variation in wins. Most of what decides a season isn't captured here.
-- There are no team fixed effects, so stable traits like market size and ownership are only partly controlled.
+
+- Observational data: this shows association, not a clean causal effect
+- Money can follow wins too: winning raises revenue, which funds a bigger payroll
+- Roster churn partly reflects injuries and mid-season sell-offs, which losing can cause
+- The final model explains about a quarter of the swing in wins; injuries, trades and luck are not in it
+- Stable team traits like market size and ownership are only partly controlled (no team fixed effects)
 
 ## Files
-- `mlb_regression_v2.ipynb`: full analysis, with outputs
-- `data/df_final_merged.csv`: team-season dataset (Lahman Baseball Database plus public team payroll data)
-- `requirements.txt`: Python packages
 
-Run it locally:
+| Path | What it is |
+|---|---|
+| `mlb_regression_v2.ipynb` | Full analysis, with outputs |
+| `data/df_final_merged.csv` | Team-season dataset (Lahman Baseball Database plus public team payroll data) |
+| `images/drivers.png` | Chart above |
+| `METHOD.md` | Full method: every model and check |
+| `requirements.txt` | Python packages |
+
+## How to run
+
 ```
 pip install -r requirements.txt
 jupyter notebook mlb_regression_v2.ipynb
 ```
 
 ## Credits
-This began as a team project for DSO 510 at the USC Marshall School of Business (Group D4). The inflation adjustment, reverse-causality analysis, data fixes, and final model in this repository are a follow-up re-analysis.
+
+This began as a team project for DSO 510 at the USC Marshall School of Business (Group D4), where I did most of the data work and modeling. The data fixes, inflation adjustment, reverse-causality check and final model in this repository are my own follow-up re-analysis.
