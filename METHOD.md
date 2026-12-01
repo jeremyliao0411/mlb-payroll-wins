@@ -27,7 +27,7 @@ I first rebuilt the class model exactly as it was (original 721 rows), so every 
 | Payroll (nominal) | +2.42 |
 | Average age | +2.19 |
 | Attendance | +1.52 |
-| Roster churn | −2.72 |
+| Roster churn | -2.72 |
 
 The biggest effect came from manager points. They are built from Manager of the Year votes, which are cast after the season and mostly go to teams that won, so part of that effect runs from wins to votes, not votes to wins (reverse causality). Attendance has the same problem in a milder form: fans show up for winning teams.
 
@@ -39,15 +39,15 @@ Payroll in 2000 and in 2024 are not comparable dollars. Instead of picking a pri
 - League-average payroll: $55.7M in 2000, $153.7M in 2024. $100M was 1.8× the average in 2000 and 0.65× in 2024
 - Applied the same fix to attendance (`attendance_rel`)
 - Payroll alone, inflation-adjusted: R² 0.150, up from 0.093 nominal. Correlation with wins rose from 0.305 to 0.388
-- Re-ran the 5-variable model with both adjusted variables (n = 720): R² 0.475, but payroll's coefficient fell to −0.03 (p = 0.984, about −0.01 wins per +1 SD)
+- Re-ran the 5-variable model with both adjusted variables (n = 720): R² 0.475, but payroll's coefficient fell to -0.03 (p = 0.984, about -0.01 wins per +1 SD)
 
 | Variable | Wins per +1 SD (inflation-adjusted, with manager points) |
 |---|---|
 | Manager points | +4.80 |
 | Attendance (relative) | +3.50 |
 | Average age | +1.97 |
-| Payroll (relative) | −0.01 |
-| Roster churn | −2.06 |
+| Payroll (relative) | -0.01 |
+| Roster churn | -2.06 |
 
 ## 4. Why payroll "disappeared"
 
@@ -66,10 +66,10 @@ I kept only variables a front office knows or controls before Opening Day, and t
 | Variable | Coefficient | 95% CI | p-value | Wins per +1 SD |
 |---|---|---|---|---|
 | Payroll (relative) | 7.21 | 4.81 to 9.62 | < 0.001 | +2.89 |
-| Roster churn | −0.50 | −0.62 to −0.38 | < 0.001 | −3.12 |
+| Roster churn | -0.50 | -0.62 to -0.38 | < 0.001 | -3.12 |
 | Average age | 3.22 | 2.14 to 4.30 | < 0.001 | +2.90 |
 
-- +10% of league-average payroll → +0.72 wins (95% CI 0.48 to 0.96)
+- +10% of league-average payroll -> +0.72 wins (95% CI 0.48 to 0.96)
 - Cost per win in 2024 dollars: one full league-average payroll ($153.7M) buys 7.21 wins, so one win ≈ $153.7M ÷ 7.21 ≈ $21.3M, about 14% of the average payroll
 
 ## 6. All models side by side

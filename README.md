@@ -10,25 +10,25 @@ Money buys wins, but each one is expensive. Every +10% of payroll above the leag
 
 ## What I found
 
-### ① The class model gave credit to the wrong things
+### The class model gave credit to the wrong things
 The class model explained about half of the swing in wins, which looked great. Then I asked of each variable: does it cause winning, or does winning cause it? Two of the five failed.
 - Regressed wins on payroll, home attendance, roster churn (distinct players used in a season), average age and a manager score
 - Found the biggest effect came from the manager score: +4.9 wins for a one-standard-deviation rise, about twice payroll's +2.4. The score is built from Manager of the Year votes, which are cast after the season and mostly go to teams that won
 - Flagged home attendance for the same reason: fans show up when a team is winning
 
-### ② A dollar in 2000 isn't a dollar in 2024
+### A dollar in 2000 isn't a dollar in 2024
 League-average payroll nearly tripled over these 24 seasons, so $100M meant something different each year. I re-expressed every payroll as a multiple of that season's league average.
 - League-average payroll rose from $55.7M (2000) to $153.7M (2024): $100M was 1.8× the average in 2000, but 0.65× in 2024
 - Payroll alone became a better predictor after the fix: it explained 15% of the swing in wins, up from 9%
-- Back in the class model, though, payroll's effect fell to about zero (−0.01 wins). On paper, money stopped mattering
+- Back in the class model, though, payroll's effect fell to about zero (-0.01 wins). On paper, money stopped mattering
 - Traced it to attendance: the two move together (correlation 0.75), because big-market teams both spend more and draw bigger crowds. Attendance was taking credit for what money bought
 
-### ③ Only what's known before the season
+### Only what's known before the season
 I wanted a number a front office could act on, so I kept only variables the season's result can't drive.
 - Dropped the manager score and attendance; kept payroll (vs league average), roster churn and average age
-- The model now explains about a quarter of the swing in wins (27%), down from about half. Lower, but it no longer uses the answer to predict the answer
+- The model now explains about a quarter of the swing in wins (27%), down from about half. Lower, but it no longer relies on variables the season's result can drive
 - Estimated +0.72 wins per +10% of league-average payroll, about $21.3M per win in 2024 dollars
-- Found roster stability and age matter as much as money: roster churn −3.1 wins, average age +2.9, payroll +2.9 (each for a one-standard-deviation rise)
+- Found roster stability and age matter as much as money: roster churn -3.1 wins, average age +2.9, payroll +2.9 (each for a one-standard-deviation rise)
 
 ## Data fixes
 
