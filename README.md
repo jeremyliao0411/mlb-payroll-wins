@@ -1,6 +1,8 @@
 # Does Money Buy Wins in MLB?
 
-I wanted to know whether a bigger payroll actually buys more wins, and what one extra win costs. Our class model said yes and looked strong, but its biggest effect came from a vote cast after the season ends. So I rebuilt it using only what a front office knows before Opening Day, across 720 team-seasons (2000–2024, 2020 excluded).
+When I started my graduate degree at USC, I moved to a city full of entertainment and celebrities. But as a big basketball and baseball fan, what caught my eye was Shohei Ohtani. Watching him play got me thinking: in a sport this competitive, can money really buy wins? Or is there something else behind winning that we don't usually see?
+
+Our class model said money does buy wins and looked strong, but its biggest effect came from a vote cast after the season ends. So I rebuilt it using only what a front office knows before Opening Day, across 720 team-seasons (2000–2024, 2020 excluded), and worked out what one extra win costs.
 
 ## The answer
 
