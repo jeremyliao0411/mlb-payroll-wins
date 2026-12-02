@@ -1,6 +1,6 @@
 # Method: does money buy wins, step by step
 
-This is the full version of the [README](README.md): every model, number and check, in the order I did them. All numbers come from `mlb_regression_v2.ipynb`.
+This is the full version of the [README](README.md): every model, number and check, in the order I did them. All numbers come from `mlb_regression.ipynb`.
 
 ## 1. Checking the data
 

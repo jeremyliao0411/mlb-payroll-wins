@@ -51,7 +51,7 @@ Every model, number and check: [METHOD.md](METHOD.md)
 
 | Path | What it is |
 |---|---|
-| `mlb_regression_v2.ipynb` | Full analysis, with outputs |
+| `mlb_regression.ipynb` | Full analysis, with outputs |
 | `data/df_final_merged.csv` | Team-season dataset (Lahman Baseball Database plus public team payroll data) |
 | `images/drivers.png` | Chart above |
 | `METHOD.md` | Full method: every model and check |
@@ -61,7 +61,7 @@ Every model, number and check: [METHOD.md](METHOD.md)
 
 ```
 pip install -r requirements.txt
-jupyter notebook mlb_regression_v2.ipynb
+jupyter notebook mlb_regression.ipynb
 ```
 
 ## Credits
